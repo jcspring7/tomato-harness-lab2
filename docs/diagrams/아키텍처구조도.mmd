@@ -1,0 +1,12 @@
+%% 아키텍처 구조도(C4 컨테이너) — 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」 한 가지로만 적는다.
+C4Container
+  Person(user, "팀원", "할 일 · 댓글을 보고 쓴다")
+  System_Boundary(b, "할 일 게시판") {
+    Container(web, "웹 화면", "React 19 · Vite", "목록 · 상태 변경 화면(담당자 · 댓글 화면은 이번에 더한다)")
+    Container(api, "API 서버", "Java 21 · Spring Boot", "할 일 · 알림 · 첨부 · 댓글 · 사원 목록 처리")
+    ContainerDb(db, "데이터베이스(신규)", "SQLite", "할 일 · 댓글 · 사원 목록")
+  }
+  Rel(user, web, "사용")
+  Rel(web, api, "HTTP · JSON")
+  Rel(api, db, "읽기 · 쓰기")
+  UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="1")

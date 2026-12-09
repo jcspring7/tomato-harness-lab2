@@ -1,0 +1,24 @@
+%% ERD — SQLite 기준(회의록 결정 3). 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」 한 가지로만 적는다.
+%% 근거 없는 컬럼 · 키 · 타입은 docs/design/ERD.md 「미결 사항」에 있다.
+erDiagram
+  direction LR
+  EMPLOYEES["EMPLOYEES(신규)"] {
+    INTEGER id PK
+    TEXT name "사원 이름"
+  }
+  TASKS {
+    INTEGER id PK
+    TEXT title "제목 1~100자"
+    TEXT due "YYYY-MM-DD · 없으면 마감일 없음"
+    TEXT status "todo · doing · done"
+    INTEGER assignee_id FK "담당자(신규)"
+  }
+  COMMENTS {
+    INTEGER id PK
+    INTEGER task_id FK
+    TEXT author "요청 헤더 사용자 이름"
+    TEXT body
+    INTEGER deleted "삭제 표시(신규)"
+  }
+  EMPLOYEES |o--o{ TASKS : "담당"
+  TASKS ||--o{ COMMENTS : "댓글"

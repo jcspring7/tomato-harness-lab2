@@ -32,4 +32,9 @@ description: 분석 · 설계 산출물(요구사항 정의서, 유스케이스 
 
 - 요청서 · 회의록: `docs/request/`. 요구사항 하나는 문장 하나에서 나온다.
 - 지금 코드: `src/main/java/tomato/` · `web/src/App.tsx` · `docs/*.md`. 「지금 있는 것」은 코드를 읽어 확인하고, 읽지 않은 것을 있다고 쓰지 않는다.
+- `docs/templates/양식/샘플/` 은 근거로 읽지 않는다.
 - 요청서 · 회의록과 코드가 어긋나면 어느 한쪽에 맞춰 조용히 쓰지 말고 「미결 사항」에 적는다.
+
+## 내보내기
+
+내보내기 — `npm run diagrams` 로 그림을 다시 만든 뒤 `node scripts/export-docs.mjs` 로 `docs/export/` 에 회사 양식 xlsx · docx 를 생성한다. 산출물을 다 쓴 마지막 단계이며, 명령 실행이 필요하므로 Bash 가 있는 쪽(메인 세션)이 한다.
